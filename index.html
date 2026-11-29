@@ -1,0 +1,921 @@
+
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<title>EMS Enterprise System</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#080d19;--panel:#111a2b;--panel2:#17243a;--border:#293951;--text:#edf3ff;--muted:#8fa1bc;--blue:#3988ff;--purple:#a66bff;--orange:#f3a13b;--green:#27c995;--red:#ef6377;--cyan:#20c5d2}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b3150 0%,#080d19 55%);color:var(--text);font-family:Arial,Tahoma,sans-serif}
+button,input,select,textarea{font:inherit}
+button{border:1px solid transparent;background:linear-gradient(135deg,#287dff,#185bc4);color:white;padding:10px 14px;border-radius:9px;cursor:pointer;font-weight:600;transition:.2s}
+button:hover{filter:brightness(1.15);transform:translateY(-1px)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.red{background:linear-gradient(135deg,#ed6277,#bd354c)}
+button.green{background:linear-gradient(135deg,#20b989,#128768)}
+button.dark{background:#263750;border-color:#3a506d}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #34445e;border-radius:9px;background:#0c1525;color:#edf3ff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3988ff22}
+select option{background:#111a2b}
+textarea{min-height:75px}
+.hidden{display:none!important}
+.info,.small-note{color:var(--muted);font-size:12px;line-height:1.7}
+.card,.panel{background:linear-gradient(145deg,#141f32ed,#101827f2);border:1px solid var(--border);border-radius:15px;padding:17px;box-shadow:0 12px 35px #0003}
+h2,h3,h4,p{margin-top:0}
+h3{font-size:17px}
+header{height:68px;background:#0c1424ed;border-bottom:1px solid #26364e;position:sticky;top:0;z-index:30;backdrop-filter:blur(16px)}
+.header-inner{height:100%;max-width:1800px;margin:auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-logo{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#3988ff,#20c5d2);display:grid;place-items:center;font-size:21px;box-shadow:0 0 20px #3988ff44}
+.brand h2{font-size:16px;margin:0}.brand small{display:block;color:#8296b2;font-size:11px;margin-top:3px}
+.header-actions{display:flex;align-items:center;gap:10px}
+.lang-box select{width:auto;min-width:95px;margin:0;padding:9px;background:#17243a}
+.icon-btn{width:38px;height:38px;padding:0;background:#18263b;border:1px solid #30435e;font-size:17px}
+.container{max-width:1800px;margin:auto;padding:18px}
+.app-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px;align-items:start;direction:ltr}
+.sidebar{direction:rtl;background:linear-gradient(180deg,#111c30,#0e1727);border:1px solid #2a3b55;border-radius:16px;padding:15px;position:sticky;top:84px;height:calc(100vh - 105px);overflow-y:auto}
+.sidebar-brand{padding:13px;background:linear-gradient(135deg,#1a3454,#17243a);border:1px solid #304b70;border-radius:11px;margin-bottom:20px;font-weight:bold;letter-spacing:.5px}
+.sidebar-heading{font-size:11px;color:#7186a3;margin:12px 9px}
+#menu{display:grid;gap:6px}
+.module{width:100%;margin:0;background:transparent;border:1px solid transparent;color:#aebed3;text-align:right;padding:11px 12px;display:flex;align-items:center;gap:11px;border-radius:9px;font-size:13px}
+.module:hover,.module.active{background:linear-gradient(90deg,#1c3455,#1a2a42);border-color:#31527c;color:white}
+.module .nav-icon{width:24px;text-align:center;font-size:17px}
+.main-content{direction:rtl;min-width:0}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.page-heading h2{font-size:20px;margin:0 0 5px}
+.page-heading p{margin:0;color:var(--muted);font-size:12px}
+.top-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.search-box{width:210px;margin:0}
+.user-pill{background:#1a2b43;border:1px solid #344c69;color:#c8d9ef;border-radius:9px;padding:10px 12px;font-size:12px}
+.login-wrap{max-width:420px;margin:65px auto;background:linear-gradient(145deg,#17253b,#0e1728)}
+.login-logo{text-align:center;font-size:45px;margin-bottom:12px}
+.login-wrap h3{text-align:center}.login-wrap button{width:100%;margin:8px 0}
+#message{color:#ff8795;word-break:break-word}
+.dash-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dash-heading h3{margin:0}
+.dash-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:16px 0}
+.dash-stat{min-height:112px;position:relative;overflow:hidden;padding:15px;border-radius:13px;background:linear-gradient(145deg,#1a2941,#111b2d);border:1px solid #34445f}
+.dash-stat:before{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:var(--glow);filter:blur(35px);opacity:.18;top:-45px;right:-25px}
+.stat-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stat-icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--tint);font-size:19px}
+.stat-tag{font-size:10px;color:#a4b5cb;background:#ffffff0b;padding:5px 7px;border-radius:20px}
+.dash-stat span{display:block;color:#a8b8cd;font-size:12px;margin-top:12px}
+.dash-stat b{display:block;font-size:22px;margin-top:6px;overflow-wrap:anywhere}
+.dash-stat.blue{--glow:#3988ff;--tint:#3988ff2b;border-color:#365b8b}
+.dash-stat.purple{--glow:#a66bff;--tint:#a66bff2b;border-color:#60447e}
+.dash-stat.orange{--glow:#f3a13b;--tint:#f3a13b2b;border-color:#775333}
+.dash-stat.green{--glow:#27c995;--tint:#27c9952b;border-color:#326b60}
+.dash-stat.cyan{--glow:#20c5d2;--tint:#20c5d22b}
+.dash-stat.red{--glow:#ef6377;--tint:#ef63772b}
+.dashboard-row{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin:14px 0}
+.dashboard-row.three{grid-template-columns:1.4fr 1fr 1fr}
+.panel{min-width:0;margin:0;padding:16px;background:#111b2d}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.panel-head h4{margin:0;font-size:13px}
+.panel-head small{color:#8295b1;font-size:10px}
+.chart-area{width:100%;height:220px;position:relative}
+.chart-area svg{width:100%;height:100%;overflow:visible}
+.chart-labels{display:flex;justify-content:space-between;color:#8295b1;font-size:10px;margin-top:4px}
+.legend{display:flex;gap:15px;flex-wrap:wrap;margin-top:10px;color:#aabbd1;font-size:11px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:5px}
+.donut-wrap{display:flex;align-items:center;justify-content:center;gap:20px;min-height:190px;flex-wrap:wrap}
+.donut{width:145px;height:145px;border-radius:50%;position:relative;background:conic-gradient(#3988ff 0 25%,#a66bff 25% 50%,#20c5d2 50% 75%,#f3a13b 75% 100%)}
+.donut:after{content:"";position:absolute;inset:28px;border-radius:50%;background:#111b2d;border:1px solid #293951}
+.donut-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:1;font-size:11px;color:#9aabc1}
+.donut-center b{font-size:18px;color:white}
+.donut-legend{display:grid;gap:10px;font-size:11px;color:#b6c5d8}
+.donut-legend span{display:flex;align-items:center;gap:7px}
+.donut-legend i{width:8px;height:8px;border-radius:50%}
+.inventory-bars{height:190px;display:flex;align-items:end;justify-content:space-around;gap:12px;padding:12px 5px 0;border-bottom:1px solid #34445a}
+.inventory-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:7px;min-width:0}
+.inventory-item b{font-size:10px;color:#c9d6e7}
+.inventory-item i{display:block;width:min(28px,70%);min-height:3px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#38c9d6,#3988ff);box-shadow:0 0 14px #3988ff33}
+.inventory-item small{font-size:9px;color:#8da0ba;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recent-list{display:grid;gap:8px}
+.recent-item{padding:10px;background:#19263b;border:1px solid #2b3b54;border-radius:9px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:#dce7f7}
+.recent-item small{color:#8296b1;display:block;margin-top:4px}
+.activity-dot{width:9px;height:9px;border-radius:50%;background:#3988ff;display:inline-block;margin-left:7px;box-shadow:0 0 9px #3988ff}
+.approval-list{display:grid;gap:9px}
+.approval-item{background:#19263b;border:1px solid #2b3b54;border-radius:9px;padding:11px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.approval-item b{font-size:12px}.approval-item small{display:block;color:#8195b1;font-size:10px;margin-top:4px}
+.approval-value{font-size:12px;color:#6ed9bc}
+.work-card{margin-bottom:15px}
+.section-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.table-wrap{overflow-x:auto;border:1px solid #30415b;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:550px}
+td,th{border-bottom:1px solid #293950;padding:12px;text-align:center;color:#d9e4f4}
+th{background:#1d2c43;color:#bcd8ff;white-space:nowrap}
+tr:hover td{background:#19273b}
+.stat{background:#192941;padding:15px;border-radius:11px;text-align:center;border:1px solid #344b68;color:#dceaff}
+.stat b{display:block;font-size:21px;margin-top:8px;color:#35c6d3}
+.restore-note{background:#332b1c;border:1px solid #71562a;border-radius:9px;padding:11px;color:#f4d49a;font-size:13px;line-height:1.7}
+.footer{text-align:center;color:#71839d;font-size:11px;padding:18px}
+.mobile-menu{display:none}
+@media(max-width:1100px){.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-row.three{grid-template-columns:1fr 1fr}.dashboard-row.three .panel:first-child{grid-column:1/-1}}
+@media(max-width:800px){.app-layout{grid-template-columns:1fr;gap:10px}.sidebar{position:fixed;z-index:50;top:68px;bottom:0;right:0;width:275px;height:auto;max-height:none;border-radius:0 0 0 14px;transform:translateX(110%);transition:transform .25s}.sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-block}.dashboard-row,.dashboard-row.three{grid-template-columns:1fr}.dashboard-row.three .panel:first-child{grid-column:auto}.container{padding:12px}}
+@media(max-width:520px){.header-inner{padding:0 10px}.brand h2{font-size:13px}.brand small{font-size:9px}.header-actions{gap:5px}.lang-box select{min-width:70px;padding:8px;font-size:11px}.container{padding:9px}.dash-grid{gap:8px}.dash-stat{padding:11px;min-height:100px}.dash-stat b{font-size:18px}.dash-stat span{font-size:11px}.top-tools{width:100%}.search-box{width:100%;flex:1}.top-tools button{font-size:11px;padding:9px}.card,.panel{padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.donut-wrap{gap:12px}.donut{width:125px;height:125px}}
+</style>
+</head>
+<body>
+<header>
+<div class="header-inner">
+<div class="brand">
+<button class="icon-btn mobile-menu" onclick="toggleMenu()">☰</button>
+<div class="brand-logo">🏢</div>
+<div><h2>EMS ENTERPRISE</h2><small id="subtitle">د شرکتونو د مدیریت سیستم</small></div>
+</div>
+<div class="header-actions">
+<button class="icon-btn" onclick="refreshData()" title="Refresh">⟳</button>
+<button class="icon-btn" title="Notifications" onclick="showNotifications()">♧</button>
+<div class="lang-box">🌐 <select id="languageSelect" onchange="changeLanguage(this.value)"><option value="ps">پښتو</option><option value="fa">دری</option><option value="en">English</option></select></div>
+</div>
+</div>
+</header>
+
+<div class="container">
+<div id="loginBox" class="login-wrap card">
+<div class="login-logo">🔐</div><h3 id="loginTitle">سیستم ته ننوتل</h3>
+<input id="email" type="email" placeholder="Email" autocomplete="username">
+<input id="password" type="password" placeholder="Password" autocomplete="current-password">
+<button id="loginBtn" onclick="login()">Login</button><p id="message"></p>
+</div>
+
+<div id="app" class="hidden">
+<div class="app-layout">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-brand">✦ EMS MANAGEMENT</div>
+<div class="sidebar-heading" id="menuHeading">اصلي مینو</div>
+<div id="menu"></div>
+<div class="sidebar-heading">ACCOUNT</div>
+<button class="module" onclick="backupData()"><span class="nav-icon">⬇</span><b>Backup</b></button>
+<button class="module" onclick="logout()"><span class="nav-icon">⇥</span><b id="sideLogout">وتل</b></button>
+</aside>
+
+<main class="main-content">
+<div class="topbar">
+<div class="page-heading"><h2 id="welcome">Executive Overview</h2><p id="dashStatus">Dashboard معلومات لوستل کېږي...</p></div>
+<div class="top-tools">
+<input class="search-box" id="quickSearch" placeholder="Search records..." oninput="quickSearchRecords(this.value)">
+<span class="user-pill" id="userInfo">User</span>
+<button class="green" onclick="backupData()" id="backupBtn">⬇ Backup</button>
+<button class="red" onclick="logout()" id="logoutBtn">Logout</button>
+</div>
+</div>
+
+<div id="adminRestore" class="hidden card" style="margin-bottom:14px">
+<button class="dark" onclick="document.getElementById('restoreFile').click()" id="restoreBtn">♻ Restore</button>
+<input id="restoreFile" type="file" accept=".json,application/json" class="hidden" onchange="restoreBackup(event)">
+<div class="small-note" id="restoreHelp">Restore یوازې Admin کولای شي.</div>
+</div>
+
+<div id="home">
+<div class="dash-heading"><h3 id="dashTitle">📊 Executive Overview</h3><button class="dark" onclick="loadDashboard()" id="dashRefresh">⟳ تازه کول</button></div>
+<div class="dash-grid">
+<div class="dash-stat blue"><div class="stat-top"><div class="stat-icon">💵</div><span class="stat-tag">REVENUE</span></div><span id="lblSales">ټول خرڅلاو</span><b id="dSales">—</b></div>
+<div class="dash-stat purple"><div class="stat-top"><div class="stat-icon">📈</div><span class="stat-tag">BALANCE</span></div><span id="lblBalance">مالي پاتې اندازه</span><b id="dBalance">—</b></div>
+<div class="dash-stat orange"><div class="stat-top"><div class="stat-icon">👥</div><span class="stat-tag">CUSTOMERS</span></div><span id="lblCustomers">مشتریان</span><b id="dCustomers">—</b></div>
+<div class="dash-stat green"><div class="stat-top"><div class="stat-icon">⚡</div><span class="stat-tag">PRODUCTS</span></div><span id="lblProducts">محصولات</span><b id="dProducts">—</b></div>
+</div>
+<div class="dash-grid">
+<div class="dash-stat cyan"><div class="stat-top"><div class="stat-icon">🚚</div><span class="stat-tag">PURCHASES</span></div><span id="lblPurchases">ټولې پېرودنې</span><b id="dPurchases">—</b></div>
+<div class="dash-stat red"><div class="stat-top"><div class="stat-icon">💸</div><span class="stat-tag">EXPENSES</span></div><span id="lblExpenses">ټول مصارف</span><b id="dExpenses">—</b></div>
+<div class="dash-stat purple"><div class="stat-top"><div class="stat-icon">💳</div><span class="stat-tag">PAYMENTS</span></div><span id="lblPayments">ترلاسه شوې پیسې</span><b id="dPayments">—</b></div>
+<div class="dash-stat blue"><div class="stat-top"><div class="stat-icon">📦</div><span class="stat-tag">STOCK VALUE</span></div><span id="lblStock">د ګودام ارزښت</span><b id="dStockValue">—</b></div>
+</div>
+<div class="dashboard-row">
+<section class="panel"><div class="panel-head"><h4 id="chartTitle">📈 خرڅلاو او پېرودنې</h4><small id="chartSub">د ثبت شویو معلوماتو له مخې</small></div><div class="chart-area"><svg id="financeChart" viewBox="0 0 700 220" preserveAspectRatio="none"></svg></div><div class="chart-labels" id="financeLabels"></div><div class="legend"><span><i style="background:#3988ff"></i><span id="legendSales">خرڅلاو</span></span><span><i style="background:#a66bff"></i><span id="legendPurchases">پېرودنې</span></span></div></section>
+<section class="panel"><div class="panel-head"><h4 id="categoryTitle">📊 د کټګوریو وېش</h4><small>PRODUCT MIX</small></div><div class="donut-wrap"><div class="donut" id="categoryDonut"><div class="donut-center"><b id="categoryCount">0</b><span id="categoryCenter">محصولات</span></div></div><div class="donut-legend" id="categoryLegend"></div></div></section>
+</div>
+<div class="dashboard-row three">
+<section class="panel"><div class="panel-head"><h4 id="inventoryTitle">📦 د ګودام موجودي</h4><small>INVENTORY</small></div><div class="inventory-bars" id="inventoryBars"></div></section>
+<section class="panel"><div class="panel-head"><h4 id="recentTitle">🕘 وروستي فعالیتونه</h4><small>RECENT</small></div><div class="recent-list" id="dashRecent"><p class="info">معلومات لوستل کېږي...</p></div></section>
+<section class="panel"><div class="panel-head"><h4 id="transactionsTitle">🧾 وروستي معاملات</h4><small>TRANSACTIONS</small></div><div class="approval-list" id="dashTransactions"><p class="info">معلومات لوستل کېږي...</p></div></section>
+</div>
+</div>
+
+<div id="work" class="hidden">
+<div class="card work-card"><div class="section-top"><button class="dark" onclick="goHome()" id="backBtn">⬅ بېرته</button><h3 id="sectionTitle"></h3></div><div id="formArea"></div></div>
+<div class="card"><h3 id="recordsTitle">ثبت شوي معلومات</h3><div class="table-wrap"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div></div>
+</div>
+</main>
+</div>
+</div>
+<div class="footer">EMS Enterprise System • Management & Business Solutions</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+
+firebase.initializeApp({
+ apiKey:"AIzaSyA4SuXCTEcjhCQGX0QihncAOuMRUWR23zA",
+ authDomain:"ems-enterprise-system.firebaseapp.com",
+ projectId:"ems-enterprise-system",
+ storageBucket:"ems-enterprise-system.firebasestorage.app",
+ messagingSenderId:"181306969315",
+ appId:"1:181306969315:web:343cdedba039d6"
+});
+
+const auth=firebase.auth(),cloud=firebase.firestore();
+let currentUser=null,currentRole="",currentSection="",currentRecords=[],unsubscribe=null,currentLang="ps",dashboardCache={};
+
+const sections={
+ Employees:{key:"employees",fields:["name","phone","position","salary"],labels:["نوم","شمېره","دنده","معاش"]},
+ Customers:{key:"customers",fields:["name","phone","address"],labels:["نوم","شمېره","پته"]},
+ Products:{key:"products",fields:["name","code","category","quantity","price"],labels:["د محصول نوم","کوډ","کټګوري","مقدار","واحد قیمت"]},
+ Sales:{key:"sales",fields:["customer","product","quantity","price","date"],labels:["پېرودونکی","محصول","مقدار","ټول قیمت","نېټه"]},
+ Suppliers:{key:"suppliers",fields:["name","phone","address"],labels:["عرضه کوونکی","شمېره","پته"]},
+ Categories:{key:"categories",fields:["name"],labels:["د کټګورۍ نوم"]},
+ Purchases:{key:"purchases",fields:["supplier","product","quantity","price","date"],labels:["عرضه کوونکی","محصول","مقدار","ټول قیمت","نېټه"]},
+ Payments:{key:"payments",fields:["name","amount","note","date"],labels:["نوم","مبلغ","یادښت","نېټه"]},
+ Expenses:{key:"expenses",fields:["name","amount","note","date"],labels:["مصرف","مبلغ","یادښت","نېټه"]},
+ Accounts:{key:"accounts",fields:["name","amount","note"],labels:["حساب","مبلغ","یادښت"]},
+ Debts:{key:"debts",fields:["customer","phone","total","paid","note"],labels:["پېرودونکی","شمېره","ټول پور","ورکړل شوې پیسې","یادښت"]}
+};
+
+const permissions={
+ admin:Object.keys(sections).concat(["Warehouse","Reports","History","Settings"]),
+ manager:["Employees","Customers","Suppliers","Products","Categories","Purchases","Sales","Payments","Expenses","Accounts","Debts","Warehouse","Reports"],
+ sales:["Customers","Products","Sales","Payments","Debts"],
+ warehouse:["Products","Categories","Purchases","Warehouse"],
+ accountant:["Payments","Expenses","Accounts","Reports","Sales","Purchases","Debts"]
+};
+
+const roleNames={
+ admin:{ps:"مدیر",fa:"مدیر",en:"Administrator"},
+ manager:{ps:"منیجر",fa:"مدیر اجرایی",en:"Manager"},
+ sales:{ps:"د خرڅلاو کارکوونکی",fa:"کارمند فروش",en:"Sales"},
+ warehouse:{ps:"د ګودام کارکوونکی",fa:"کارمند گدام",en:"Warehouse"},
+ accountant:{ps:"محاسب",fa:"حسابدار",en:"Accountant"}
+};
+
+const moduleNames={
+ Employees:{ps:"👥 کارکوونکي",fa:"👥 کارمندان",en:"👥 Employees"},
+ Customers:{ps:"🧑‍🤝‍🧑 مشتریان",fa:"🧑‍🤝‍🧑 مشتریان",en:"🧑‍🤝‍🧑 Customers"},
+ Products:{ps:"📦 محصولات",fa:"📦 محصولات",en:"📦 Products"},
+ Sales:{ps:"🛒 خرڅلاو",fa:"🛒 فروش",en:"🛒 Sales"},
+ Suppliers:{ps:"🚚 عرضه کوونکي",fa:"🚚 تأمین‌کنندگان",en:"🚚 Suppliers"},
+ Categories:{ps:"📂 کټګورۍ",fa:"📂 دسته‌بندی‌ها",en:"📂 Categories"},
+ Purchases:{ps:"🧾 پېرودنې",fa:"🧾 خریدها",en:"🧾 Purchases"},
+ Payments:{ps:"💳 تادیات",fa:"💳 پرداخت‌ها",en:"💳 Payments"},
+ Expenses:{ps:"💸 مصارف",fa:"💸 مصارف",en:"💸 Expenses"},
+ Accounts:{ps:"🏦 حسابونه",fa:"🏦 حساب‌ها",en:"🏦 Accounts"},
+ Debts:{ps:"📒 پورونه",fa:"📒 قرض‌ها",en:"📒 Debts"},
+ Warehouse:{ps:"🏬 ګودام",fa:"🏬 گدام",en:"🏬 Warehouse"},
+ Reports:{ps:"📊 راپورونه",fa:"📊 گزارش‌ها",en:"📊 Reports"},
+ History:{ps:"🕘 تاریخچه",fa:"🕘 تاریخچه",en:"🕘 History"},
+ Settings:{ps:"⚙ تنظیمات",fa:"⚙ تنظیمات",en:"⚙ Settings"}
+};
+
+const fieldNames={
+ "نوم":{ps:"نوم",fa:"نام",en:"Name"},"شمېره":{ps:"شمېره",fa:"شماره",en:"Phone"},
+ "دنده":{ps:"دنده",fa:"وظیفه",en:"Position"},"معاش":{ps:"معاش",fa:"معاش",en:"Salary"},
+ "پته":{ps:"پته",fa:"آدرس",en:"Address"},"د محصول نوم":{ps:"د محصول نوم",fa:"نام محصول",en:"Product name"},
+ "کوډ":{ps:"کوډ",fa:"کد",en:"Code"},"کټګوري":{ps:"کټګوري",fa:"دسته‌بندی",en:"Category"},
+ "مقدار":{ps:"مقدار",fa:"مقدار",en:"Quantity"},"واحد قیمت":{ps:"واحد قیمت",fa:"قیمت واحد",en:"Unit price"},
+ "پېرودونکی":{ps:"پېرودونکی",fa:"مشتری",en:"Customer"},"محصول":{ps:"محصول",fa:"محصول",en:"Product"},
+ "ټول قیمت":{ps:"ټول قیمت",fa:"قیمت مجموعی",en:"Total price"},"نېټه":{ps:"نېټه",fa:"تاریخ",en:"Date"},
+ "عرضه کوونکی":{ps:"عرضه کوونکی",fa:"تأمین‌کننده",en:"Supplier"},"د کټګورۍ نوم":{ps:"د کټګورۍ نوم",fa:"نام دسته‌بندی",en:"Category name"},
+ "مبلغ":{ps:"مبلغ",fa:"مبلغ",en:"Amount"},"یادښت":{ps:"یادښت",fa:"یادداشت",en:"Note"},
+ "مصرف":{ps:"مصرف",fa:"مصرف",en:"Expense"},"حساب":{ps:"حساب",fa:"حساب",en:"Account"},
+ "ټول پور":{ps:"ټول پور",fa:"مجموع قرض",en:"Total debt"},"ورکړل شوې پیسې":{ps:"ورکړل شوې پیسې",fa:"پرداخت‌شده",en:"Paid"}
+};
+
+const ui={
+ ps:{subtitle:"د شرکتونو د مدیریت سیستم",login:"سیستم ته ننوتل",welcome:"ښه راغلاست",refresh:"تازه کول",backup:"⬇ Backup",restore:"♻ Restore",logout:"Logout",dashboard:"📊 عمومي Dashboard",employees:"کارکوونکي",customers:"مشتریان",products:"محصولات",sales:"ټول خرڅلاو",purchases:"ټولې پېرودنې",expenses:"ټول مصارف",payments:"ترلاسه شوې پیسې",debt:"ټول پورونه",remaining:"پاتې پورونه",stock:"د ګودام ارزښت",suppliers:"عرضه کوونکي",categories:"کټګورۍ",chart:"📈 خرڅلاو او پېرودنې",recent:"🕘 وروستي فعالیتونه",modules:"اصلي مینو",back:"⬅ بېرته",records:"ثبت شوي معلومات",balance:"مالي پاتې اندازه",category:"د کټګوریو وېش",inventory:"د ګودام موجودي",transactions:"وروستي معاملات"},
+ fa:{subtitle:"سیستم مدیریت شرکت",login:"ورود به سیستم",welcome:"خوش آمدید",refresh:"تازه‌سازی",backup:"⬇ نسخه پشتیبان",restore:"♻ بازیابی",logout:"خروج",dashboard:"📊 داشبورد عمومی",employees:"کارمندان",customers:"مشتریان",products:"محصولات",sales:"مجموع فروش",purchases:"مجموع خرید",expenses:"مجموع مصارف",payments:"پول دریافت‌شده",debt:"مجموع قرض‌ها",remaining:"قرض باقی‌مانده",stock:"ارزش گدام",suppliers:"تأمین‌کنندگان",categories:"دسته‌بندی‌ها",chart:"📈 فروش و خرید",recent:"🕘 فعالیت‌های اخیر",modules:"منوی اصلی",back:"⬅ برگشت",records:"معلومات ثبت‌شده",balance:"باقی‌مانده مالی",category:"تقسیم‌بندی محصولات",inventory:"موجودی گدام",transactions:"معاملات اخیر"},
+ en:{subtitle:"Enterprise Management System",login:"Sign in to the system",welcome:"Welcome",refresh:"Refresh",backup:"⬇ Backup",restore:"♻ Restore",logout:"Logout",dashboard:"📊 Executive Overview",employees:"Employees",customers:"Customers",products:"Products",sales:"Total Sales",purchases:"Total Purchases",expenses:"Total Expenses",payments:"Payments Received",debt:"Total Debts",remaining:"Remaining Debts",stock:"Stock Value",suppliers:"Suppliers",categories:"Categories",chart:"📈 Revenue & Purchases",recent:"🕘 Recent Activities",modules:"Main Menu",back:"⬅ Back",records:"Registered Records",balance:"Financial Balance",category:"Product Categories",inventory:"Inventory Overview",transactions:"Recent Transactions"}
+};
+
+function tr(k){return ui[currentLang]?.[k]||ui.ps[k]||k}
+function safeNumber(value){
+ if(value===null||value===undefined||value==="")return 0;
+ if(typeof value==="string")value=value.replace(/,/g,"").trim();
+ const n=Number(value);
+ return Number.isFinite(n)?n:0;
+}
+function recordAmount(r){
+ if(!r)return 0;
+ const value=r.price??r.total??r.amount??r.paid??0;
+ return safeNumber(value);
+}
+function money(v){return safeNumber(v).toLocaleString("en-US",{maximumFractionDigits:2})}
+function sumField(rows,field){
+ return (rows||[]).reduce((total,row)=>total+safeNumber(row?.[field]),0);
+}
+function setDash(id,v){const e=document.getElementById(id);if(e)e.textContent=v}
+
+function changeLanguage(lang){
+ currentLang=["ps","fa","en"].includes(lang)?lang:"ps";
+ document.documentElement.lang=currentLang;
+ document.documentElement.dir=currentLang==="en"?"ltr":"rtl";
+ const map={subtitle:"subtitle",login:"loginTitle",backup:"backupBtn",restore:"restoreBtn",logout:"logoutBtn",dashboard:"dashTitle",employees:"lblEmployees",customers:"lblCustomers",products:"lblProducts",sales:"lblSales",purchases:"lblPurchases",expenses:"lblExpenses",payments:"lblPayments",stock:"lblStock",balance:"lblBalance",chart:"chartTitle",recent:"recentTitle",category:"categoryTitle",inventory:"inventoryTitle",transactions:"transactionsTitle",records:"recordsTitle",back:"backBtn"};
+ Object.keys(map).forEach(k=>{let e=document.getElementById(map[k]);if(e)e.textContent=tr(k)});
+ document.getElementById("menuHeading").textContent=tr("modules");
+ document.getElementById("sideLogout").textContent=tr("logout");
+ document.getElementById("legendSales").textContent=tr("sales");
+ document.getElementById("legendPurchases").textContent=tr("purchases");
+ if(currentUser){showMenu();if(currentSection)openSection(currentSection);else loadDashboard()}
+}
+function recordsRef(key){return cloud.collection("emsRecords").doc(key).collection("records")}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function canRead(key){
+ const map={employees:["admin","manager"],customers:["admin","manager","sales"],suppliers:["admin","manager"],products:["admin","manager","sales","warehouse","accountant"],categories:["admin","manager","warehouse"],purchases:["admin","manager","warehouse","accountant"],sales:["admin","manager","sales","accountant"],payments:["admin","manager","sales","accountant"],expenses:["admin","manager","accountant"],accounts:["admin","manager","accountant"],debts:["admin","manager","sales","accountant"],stockmovements:["admin","manager","warehouse"],activityLogs:["admin","manager"]};
+ return (map[key]||[]).includes(currentRole)
+}
+function canWrite(key){
+ const map={employees:["admin","manager"],customers:["admin","manager","sales"],suppliers:["admin","manager"],products:["admin","manager","warehouse"],categories:["admin","manager","warehouse"],purchases:["admin","manager","warehouse"],sales:["admin","manager","sales"],payments:["admin","manager","sales","accountant"],expenses:["admin","manager","accountant"],accounts:["admin","manager","accountant"],debts:["admin","manager","sales","accountant"],stockmovements:["admin","manager","warehouse"]};
+ return (map[key]||[]).includes(currentRole)
+}
+
+async function login(){
+ const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value,msg=document.getElementById("message"),btn=document.getElementById("loginBtn");
+ if(!email||!password){msg.textContent="ایمیل او پاسورډ ولیکئ";return}
+ btn.disabled=true;msg.textContent="ننوتل...";
+ try{await auth.signInWithEmailAndPassword(email,password)}
+ catch(e){msg.textContent="Login ناکام شو: "+e.message}
+ finally{btn.disabled=false}
+}
+async function logout(){
+ if(unsubscribe){unsubscribe();unsubscribe=null}
+ await auth.signOut()
+}
+auth.onAuthStateChanged(async user=>{
+ if(!user){
+  currentUser=null;currentRole="";currentSection="";
+  if(unsubscribe){unsubscribe();unsubscribe=null}
+  document.getElementById("loginBox").classList.remove("hidden");
+  document.getElementById("app").classList.add("hidden");
+  return;
+ }
+ try{
+  const snap=await cloud.collection("users").doc(user.uid).get();
+  if(!snap.exists)throw new Error("د کارن سند په users کې پیدا نه شو");
+  currentRole=String(snap.data().role||"").trim().toLowerCase();
+  if(!permissions[currentRole])throw new Error("د کارن Role ناسم دی: "+currentRole);
+  currentUser=user;
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  document.getElementById("welcome").textContent=tr("welcome")+" • "+(roleNames[currentRole]?.[currentLang]||currentRole);
+  document.getElementById("userInfo").textContent=user.email;
+  document.getElementById("adminRestore").classList.toggle("hidden",currentRole!=="admin");
+  showMenu();loadDashboard();
+ }catch(e){alert("ستونزه: "+e.message);await auth.signOut()}
+});
+
+function toggleMenu(){document.getElementById("sidebar").classList.toggle("open")}
+function showMenu(){
+ const menu=document.getElementById("menu");menu.innerHTML="";
+ const icons={Employees:"♙",Customers:"♧",Products:"▦",Sales:"▤",Suppliers:"♜",Categories:"▧",Purchases:"▣",Payments:"＄",Expenses:"↗",Accounts:"▣",Debts:"≡",Warehouse:"▤",Reports:"▥",History:"◷",Settings:"⚙"};
+ permissions[currentRole].forEach(name=>{
+  const item=document.createElement("button");item.className="module";item.dataset.name=name;
+  const icon=document.createElement("span");icon.className="nav-icon";icon.textContent=icons[name]||"•";
+  const title=document.createElement("b");title.textContent=moduleNames[name]?.[currentLang]||name;
+  item.append(icon,title);
+  item.onclick=()=>{openSection(name);document.getElementById("sidebar").classList.remove("open")};
+  menu.appendChild(item);
+ });
+ markActive("");
+}
+function markActive(name){document.querySelectorAll(".module[data-name]").forEach(el=>el.classList.toggle("active",el.dataset.name===name))}
+function goHome(){
+ document.getElementById("home").classList.remove("hidden");
+ document.getElementById("work").classList.add("hidden");
+ if(unsubscribe){unsubscribe();unsubscribe=null}
+ currentSection="";markActive("");loadDashboard()
+}
+function openSection(name){
+ if(!permissions[currentRole].includes(name)){alert("اجازه نشته");return}
+ if(unsubscribe){unsubscribe();unsubscribe=null}
+ currentSection=name;currentRecords=[];markActive(name);
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("work").classList.remove("hidden");
+ document.getElementById("sectionTitle").textContent=moduleNames[name]?.[currentLang]||name;
+ document.getElementById("tableHead").innerHTML="";
+ document.getElementById("tableBody").innerHTML="";
+ if(sections[name]){buildForm(name);listenRecords(sections[name].key)}
+ else if(name==="Warehouse")openWarehouse();
+ else if(name==="Reports")openReports();
+ else if(name==="History")openHistory();
+ else if(name==="Settings")openSettings()
+}
+function buildForm(name){
+ const section=sections[name],area=document.getElementById("formArea");let html="";
+ if(canWrite(section.key)){
+  html+="<form id='dataForm' class='grid'>";
+  section.fields.forEach((field,i)=>{
+   const numeric=["quantity","price","total","paid","amount","salary"].includes(field);
+   const label=fieldNames[section.labels[i]]?.[currentLang]||section.labels[i];
+   html+="<div><label>"+esc(label)+"</label><input name='"+field+"' "+(numeric?"type='number' step='any'":"type='text'")+" required></div>"
+  });
+  html+="<div style='grid-column:1/-1'><button type='submit'>"+(currentLang==="en"?"Save record":currentLang==="fa"?"ثبت معلومات":"ثبت معلومات")+"</button></div></form>"
+ }else html="<p>تاسو د ثبت اجازه نه لرئ.</p>";
+ area.innerHTML=html;
+ if(!canWrite(section.key))return;
+ document.getElementById("dataForm").onsubmit=async e=>{
+  e.preventDefault();const data={};
+  section.fields.forEach(f=>{
+   const v=e.target.elements[f].value.trim();
+   data[f]=["quantity","price","total","paid","amount","salary"].includes(f)?safeNumber(v):v
+  });
+  data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+  data.createdBy=currentUser.email;data.createdByUid=currentUser.uid;data.createdByRole=currentRole;
+  try{
+   await recordsRef(section.key).add(data);
+   await logActivity("ثبت معلومات",section.key,currentUser.email);
+   e.target.reset();alert("معلومات په بریالیتوب ثبت شول")
+  }catch(err){alert("ثبت ناکام شو: "+err.message)}
+ }
+}
+function listenRecords(key){
+ if(!canRead(key)){showMessage("د دې معلوماتو د لیدلو اجازه نشته");return}
+ unsubscribe=recordsRef(key).onSnapshot(s=>{
+  currentRecords=s.docs.map(d=>({id:d.id,...d.data()}));
+  renderRecords(key)
+ },e=>showMessage("د معلوماتو ستونزه: "+e.message))
+}
+function showMessage(message){
+ document.getElementById("tableHead").innerHTML="";
+ const tr=document.createElement("tr"),td=document.createElement("td");
+ td.textContent=message;tr.appendChild(td);
+ document.getElementById("tableBody").replaceChildren(tr)
+}
+function renderRecords(key){
+ const section=Object.values(sections).find(s=>s.key===key);if(!section)return;
+ const labels=section.labels.map(l=>fieldNames[l]?.[currentLang]||l);
+ document.getElementById("tableHead").innerHTML="<tr>"+labels.map(l=>"<th>"+esc(l)+"</th>").join("")+"<th>ثبت کوونکی</th><th>Action</th></tr>";
+ const body=document.getElementById("tableBody");body.innerHTML="";
+ currentRecords.forEach(r=>{
+  const tr=document.createElement("tr");
+  section.fields.forEach(f=>{const td=document.createElement("td");td.textContent=r[f]??"";tr.appendChild(td)});
+  const owner=document.createElement("td");owner.textContent=r.createdBy||"پخوانی معلومات";tr.appendChild(owner);
+  const action=document.createElement("td"),allowed=currentRole==="admin"||currentRole==="manager"||r.createdByUid===currentUser.uid;
+  if(canWrite(key)&&allowed){
+   const b=document.createElement("button");b.className="red";b.textContent=currentLang==="en"?"Delete":"حذف";
+   b.onclick=()=>deleteRecord(key,r.id);action.appendChild(b)
+  }else action.textContent="—";
+  tr.appendChild(action);body.appendChild(tr)
+ })
+}
+async function deleteRecord(key,id){
+ if(!confirm("دا معلومات حذف شي؟"))return;
+ try{await recordsRef(key).doc(id).delete();await logActivity("حذف معلومات",key,id);alert("معلومات حذف شول")}
+ catch(e){alert("حذف ناکام شو: "+e.message)}
+}
+async function logActivity(action,section,details){
+ try{
+  await cloud.collection("activityLogs").add({
+   action,section,details,createdBy:currentUser.email,createdByUid:currentUser.uid,
+   createdByRole:currentRole,createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  })
+ }catch(e){console.warn("Activity log error:",e.message)}
+}
+function refreshData(){if(currentSection)openSection(currentSection);else loadDashboard()}
+function showNotifications(){alert(currentLang==="en"?"Notifications are not configured yet.":currentLang==="fa"?"اعلان‌ها هنوز تنظیم نشده‌اند.":"د خبرتیاوو برخه لا نه ده فعاله.")}
+
+async function loadDashboard(){
+ if(!currentUser)return;
+ setDash("dashStatus","معلومات لوستل کېږي...");
+ const keys=["employees","customers","products","sales","purchases","expenses","payments","debts","suppliers","categories"];
+ const data={};
+ try{
+  const allowed=keys.filter(canRead);
+  const results=await Promise.all(allowed.map(k=>recordsRef(k).get()));
+  allowed.forEach((k,i)=>data[k]=results[i].docs.map(d=>({id:d.id,...d.data()})));
+  keys.forEach(k=>{if(!data[k])data[k]=[]});
+  dashboardCache=data;
+
+  const sales=data.sales.reduce((t,r)=>t+recordAmount(r),0);
+  const purchases=data.purchases.reduce((t,r)=>t+recordAmount(r),0);
+  const expenses=sumField(data.expenses,"amount");
+  const payments=sumField(data.payments,"amount");
+  const debt=sumField(data.debts,"total");
+  const paid=sumField(data.debts,"paid");
+  const stock=data.products.reduce((t,p)=>t+safeNumber(p.quantity)*safeNumber(p.price),0);
+  const balance=sales-purchases-expenses;
+
+  const values=[
+   ["dSales","sales",sales],["dBalance","sales",balance],
+   ["dCustomers","customers",data.customers.length],["dProducts","products",data.products.length],
+   ["dPurchases","purchases",purchases],["dExpenses","expenses",expenses],
+   ["dPayments","payments",payments],["dStockValue","products",stock]
+  ];
+  values.forEach(([id,key,v])=>setDash(id,canRead(key)?money(v):"—"));
+  drawFinanceChart(data.sales,data.purchases);
+  drawCategoryChart(data.products);
+  drawInventory(data.products);
+  renderDashboardRecent(data);
+  renderTransactions(data);
+  setDash("dashStatus","وروستي معلومات تازه شول • "+new Date().toLocaleString());
+ }catch(e){setDash("dashStatus","Dashboard معلومات نه لوستل کېږي: "+e.message)}
+}
+function dateOf(r){
+ if(r.date){const d=new Date(r.date);if(!isNaN(d))return d}
+ if(r.createdAt?.toDate)return r.createdAt.toDate();
+ if(r.createdAt?.seconds)return new Date(r.createdAt.seconds*1000);
+ if(r.createdAt?._seconds)return new Date(r.createdAt._seconds*1000);
+ return null
+}
+function drawFinanceChart(sales,purchases){
+ const svg=document.getElementById("financeChart"),labels=document.getElementById("financeLabels");
+ const months=currentLang==="en"?["Jan","Feb","Mar","Apr","May","Jun"]:currentLang==="fa"?["حمل","ثور","جوزا","سرطان","اسد","سنبله"]:["وری","غویی","غبرګولی","چنګاښ","زمری","وږی"];
+ const now=new Date(),periods=[];
+ for(let i=5;i>=0;i--){
+  const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+  periods.push({year:d.getFullYear(),month:d.getMonth(),label:months[d.getMonth()%6]})
+ }
+ function aggregate(rows){
+  return periods.map(p=>(rows||[]).filter(r=>{
+   const d=dateOf(r);return d&&d.getFullYear()===p.year&&d.getMonth()===p.month
+  }).reduce((t,r)=>t+recordAmount(r),0))
+ }
+ const a=aggregate(sales),b=aggregate(purchases);
+ const max=Math.max(...a,...b,1),W=700,H=220,left=35,right=12,top=15,bottom=25,plotW=W-left-right,plotH=H-top-bottom;
+ const x=i=>left+(plotW/(periods.length-1))*i;
+ const y=v=>top+plotH-(v/max)*plotH;
+ const points=arr=>arr.map((v,i)=>`${x(i)},${y(v)}`).join(" ");
+ let grid="";
+ for(let i=0;i<4;i++){
+  const yy=top+(plotH/3)*i;
+  grid+=`<line x1="${left}" y1="${yy}" x2="${W-right}" y2="${yy}" stroke="#293951" stroke-dasharray="4 5"/>`
+ }
+ const line1=points(a),line2=points(b);
+ const area1=`${left},${top+plotH} ${line1} ${x(5)},${top+plotH}`;
+ const area2=`${left},${top+plotH} ${line2} ${x(5)},${top+plotH}`;
+ svg.innerHTML=`<defs>
+ <linearGradient id="areaBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3988ff" stop-opacity=".35"/><stop offset="1" stop-color="#3988ff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="areaPurple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a66bff" stop-opacity=".25"/><stop offset="1" stop-color="#a66bff" stop-opacity="0"/></linearGradient>
+ </defs>${grid}<polygon points="${area1}" fill="url(#areaBlue)"/><polygon points="${area2}" fill="url(#areaPurple)"/><polyline points="${line1}" fill="none" stroke="#3988ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${line2}" fill="none" stroke="#a66bff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${a.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="#3988ff" stroke="#d8e8ff" stroke-width="1"/>`).join("")}${b.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="#a66bff" stroke="#eadbff" stroke-width="1"/>`).join("")}`;
+ labels.innerHTML=periods.map(p=>`<span>${p.label}</span>`).join("")
+}
+function drawCategoryChart(products){
+ const counts={};
+ products.forEach(p=>{const c=String(p.category||"نور کټګوري");counts[c]=(counts[c]||0)+1});
+ const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,4),total=products.length;
+ const colors=["#3988ff","#a66bff","#20c5d2","#f3a13b"];
+ let cursor=0,parts=[];
+ entries.forEach((e,i)=>{
+  const pct=total?e[1]/total*100:0;
+  parts.push(`${colors[i]} ${cursor}% ${cursor+pct}%`);cursor+=pct
+ });
+ document.getElementById("categoryDonut").style.background=total?`conic-gradient(${parts.join(",")})`:"#293951";
+ setDash("categoryCount",total);
+ setDash("categoryCenter",currentLang==="en"?"Products":currentLang==="fa"?"محصول":"محصولات");
+ const legend=document.getElementById("categoryLegend");legend.innerHTML="";
+ if(!entries.length){legend.textContent=currentLang==="en"?"No product data":"محصولات نشته";return}
+ entries.forEach((e,i)=>{
+  const row=document.createElement("span"),dot=document.createElement("i");
+  dot.style.background=colors[i];row.append(dot,document.createTextNode(`${e[0]} (${e[1]})`));legend.appendChild(row)
+ })
+}
+function drawInventory(products){
+ const box=document.getElementById("inventoryBars");box.innerHTML="";
+ const rows=products.slice().sort((a,b)=>safeNumber(b.quantity)-safeNumber(a.quantity)).slice(0,6);
+ const max=Math.max(1,...rows.map(p=>safeNumber(p.quantity)));
+ if(!rows.length){box.innerHTML="<p class='info'>د ګودام محصول نشته.</p>";return}
+ rows.forEach((p,i)=>{
+  const item=document.createElement("div");item.className="inventory-item";
+  const val=document.createElement("b"),bar=document.createElement("i"),name=document.createElement("small");
+  val.textContent=money(p.quantity||0);
+  bar.style.height=Math.max(4,safeNumber(p.quantity)/max*125)+"px";
+  bar.style.background=["linear-gradient(#39c9d5,#3988ff)","linear-gradient(#b17bff,#7845d2)","linear-gradient(#ffc35b,#df8730)","linear-gradient(#41d7a8,#168a70)","linear-gradient(#ff8790,#c7425c)","linear-gradient(#69a8ff,#315cc5)"][i];
+  name.textContent=p.name||"Product";name.title=name.textContent;
+  item.append(val,bar,name);box.appendChild(item)
+ })
+}
+function renderDashboardRecent(data){
+ const box=document.getElementById("dashRecent");box.innerHTML="";
+ let all=[];
+ Object.keys(data).forEach(k=>data[k].forEach(r=>{
+  const name=Object.keys(sections).find(n=>sections[n].key===k);
+  all.push({section:moduleNames[name]?.[currentLang]||k,name:r.name||r.customer||r.product||r.supplier||r.note||"ثبت شوی معلومات",owner:r.createdBy||"نامعلوم",date:dateOf(r)})
+ }));
+ all.sort((a,b)=>(b.date?.getTime()||0)-(a.date?.getTime()||0));
+ const recent=all.slice(0,6);
+ if(!recent.length){box.innerHTML="<p class='info'>تر اوسه معلومات نشته.</p>";return}
+ recent.forEach(x=>{
+  const row=document.createElement("div");row.className="recent-item";
+  const a=document.createElement("span"),b=document.createElement("small");
+  a.innerHTML="<i class='activity-dot'></i>"+esc(x.section)+" — "+esc(x.name);
+  b.textContent=x.owner+(x.date?" • "+x.date.toLocaleDateString():"");
+  row.append(a,b);box.appendChild(row)
+ })
+}
+function renderTransactions(data){
+ const box=document.getElementById("dashTransactions");box.innerHTML="";
+ const all=[
+  ...(data.sales||[]).map(r=>({...r,_type:"Sales"})),
+  ...(data.purchases||[]).map(r=>({...r,_type:"Purchases"})),
+  ...(data.payments||[]).map(r=>({...r,_type:"Payments"}))
+ ];
+ all.sort((a,b)=>(dateOf(b)?.getTime()||0)-(dateOf(a)?.getTime()||0));
+ const rows=all.slice(0,5);
+ if(!rows.length){box.innerHTML="<p class='info'>معاملات نشته.</p>";return}
+ rows.forEach(r=>{
+  const item=document.createElement("div");item.className="approval-item";
+  const left=document.createElement("div"),name=document.createElement("b"),sub=document.createElement("small"),amount=document.createElement("span");
+  name.textContent=(r._type==="Sales"?"🛒 ":r._type==="Purchases"?"🚚 ":"💳 ")+(r.customer||r.supplier||r.name||r.product||r._type);
+  sub.textContent=r.date||r.createdBy||"";
+  amount.className="approval-value";amount.textContent=money(recordAmount(r));
+  left.append(name,sub);item.append(left,amount);box.appendChild(item)
+ })
+}
+function quickSearchRecords(value){
+ if(!currentSection||!sections[currentSection])return;
+ const q=value.trim().toLowerCase(),key=sections[currentSection].key,section=sections[currentSection];
+ const filtered=currentRecords.filter(r=>section.fields.some(f=>String(r[f]??"").toLowerCase().includes(q)));
+ if(!q){renderRecords(key);return}
+ const labels=section.labels.map(l=>fieldNames[l]?.[currentLang]||l);
+ document.getElementById("tableHead").innerHTML="<tr>"+labels.map(l=>"<th>"+esc(l)+"</th>").join("")+"<th>ثبت کوونکی</th><th>Action</th></tr>";
+ const body=document.getElementById("tableBody");body.innerHTML="";
+ filtered.forEach(r=>{
+  const tr=document.createElement("tr");
+  section.fields.forEach(f=>{const td=document.createElement("td");td.textContent=r[f]??"";tr.appendChild(td)});
+  const owner=document.createElement("td");owner.textContent=r.createdBy||"";tr.appendChild(owner);
+  const action=document.createElement("td"),allowed=currentRole==="admin"||currentRole==="manager"||r.createdByUid===currentUser.uid;
+  if(canWrite(key)&&allowed){
+   const b=document.createElement("button");b.className="red";b.textContent="حذف";b.onclick=()=>deleteRecord(key,r.id);action.appendChild(b)
+  }else action.textContent="—";
+  tr.appendChild(action);body.appendChild(tr)
+ })
+}
+
+// WAREHOUSE
+async function openWarehouse(){
+ const area=document.getElementById("formArea");
+ if(!canRead("stockmovements")){area.textContent="اجازه نشته";return}
+ area.innerHTML=`<h4>د ګودام مدیریت</h4><form id="stockForm"><label>محصول</label><select id="stockProduct" required></select><label>حرکت</label><select id="stockType"><option value="IN">داخل</option><option value="OUT">خارج</option></select><label>مقدار</label><input id="stockQty" type="number" min="1" required><label>یادښت</label><input id="stockNote"><button type="submit">ثبت حرکت</button></form>`;
+ try{
+  const products=await recordsRef("products").get(),select=document.getElementById("stockProduct");
+  products.forEach(d=>{
+   const p=d.data(),o=document.createElement("option");
+   o.value=d.id;o.textContent=(p.name||"محصول")+" - موجودي: "+(p.quantity||0);select.appendChild(o)
+  });
+  if(products.empty)area.insertAdjacentHTML("beforeend","<p>تر اوسه محصول نشته.</p>")
+ }catch(e){area.insertAdjacentHTML("beforeend","<p>محصولات نه لوستل کېږي: "+esc(e.message)+"</p>")}
+ document.getElementById("stockForm").onsubmit=async e=>{
+  e.preventDefault();
+  const id=document.getElementById("stockProduct").value,type=document.getElementById("stockType").value;
+  const qty=safeNumber(document.getElementById("stockQty").value),note=document.getElementById("stockNote").value;
+  if(!id||qty<=0){alert("محصول او مقدار سم وټاکئ");return}
+  const productRef=recordsRef("products").doc(id),movementRef=recordsRef("stockmovements").doc();
+  try{
+   await cloud.runTransaction(async tx=>{
+    const p=await tx.get(productRef);if(!p.exists)throw new Error("محصول پیدا نه شو");
+    const old=safeNumber(p.data().quantity);
+    if(currentRole==="warehouse"&&p.data().createdByUid!==currentUser.uid)throw new Error("تاسو د دې محصول د موجودۍ بدلولو اجازه نه لرئ");
+    const next=type==="IN"?old+qty:old-qty;
+    if(next<0)throw new Error("په ګودام کې کافي موجودي نشته");
+    tx.update(productRef,{quantity:next});
+    tx.set(movementRef,{productId:id,productName:p.data().name||"",type,quantity:qty,note,createdBy:currentUser.email,createdByUid:currentUser.uid,createdByRole:currentRole,createdAt:firebase.firestore.FieldValue.serverTimestamp()})
+   });
+   await logActivity("د ګودام حرکت","stockmovements",type+" "+qty);
+   alert("د ګودام حرکت ثبت شو");openSection("Warehouse")
+  }catch(e){alert("د ګودام ستونزه: "+e.message)}
+ };
+ if(unsubscribe){unsubscribe();unsubscribe=null}
+ unsubscribe=recordsRef("stockmovements").onSnapshot(s=>{
+  document.getElementById("tableHead").innerHTML="<tr><th>محصول</th><th>ډول</th><th>مقدار</th><th>یادښت</th><th>ثبت کوونکی</th></tr>";
+  const body=document.getElementById("tableBody");body.innerHTML="";
+  s.forEach(d=>{
+   const r=d.data(),tr=document.createElement("tr");
+   [r.productName,r.type==="IN"?"داخل":"خارج",r.quantity,r.note,r.createdBy].forEach(v=>{
+    const td=document.createElement("td");td.textContent=v??"";tr.appendChild(td)
+   });
+   body.appendChild(tr)
+  })
+ },e=>showMessage("د ګودام معلومات نه لوستل کېږي: "+e.message))
+}
+
+// REPORTS
+async function openReports(){
+ const area=document.getElementById("formArea");area.innerHTML="<p>راپورونه چمتو کېږي...</p>";
+ const keys=["sales","purchases","expenses","products","debts","payments"],data={};
+ try{
+  const allowed=keys.filter(canRead);
+  const results=await Promise.all(allowed.map(k=>recordsRef(k).get()));
+  allowed.forEach((k,i)=>data[k]=results[i].docs.map(d=>d.data()));
+  keys.forEach(k=>{if(!data[k])data[k]=[]});
+  const sales=data.sales.reduce((t,r)=>t+recordAmount(r),0);
+  const purchases=data.purchases.reduce((t,r)=>t+recordAmount(r),0);
+  const expenses=sumField(data.expenses,"amount");
+  const debt=sumField(data.debts,"total"),paid=sumField(data.debts,"paid");
+  const stock=data.products.reduce((t,p)=>t+safeNumber(p.quantity)*safeNumber(p.price),0);
+  area.innerHTML=`<div class="grid">
+  <div class="stat">ټول خرڅلاو<b>${money(sales)}</b></div>
+  <div class="stat">ټولې پېرودنې<b>${money(purchases)}</b></div>
+  <div class="stat">ټول مصارف<b>${money(expenses)}</b></div>
+  <div class="stat">د ګودام ارزښت<b>${money(stock)}</b></div>
+  <div class="stat">ټول پورونه<b>${money(debt)}</b></div>
+  <div class="stat">ورکړل شوې پیسې<b>${money(paid)}</b></div>
+  <div class="stat">پاتې پورونه<b>${money(debt-paid)}</b></div>
+  </div><p class="info">یادونه: دا عمومي راپور دی؛ خالصه ګټه نه محاسبه کوي.</p>`;
+  document.getElementById("tableHead").innerHTML="";
+  document.getElementById("tableBody").innerHTML=""
+ }catch(e){area.textContent="راپور جوړ نه شو: "+e.message}
+}
+
+// HISTORY
+async function openHistory(){
+ document.getElementById("formArea").innerHTML="<p>د سیستم د فعالیتونو تاریخچه</p>";
+ if(!canRead("activityLogs")){showMessage("یوازې Admin او Manager تاریخچه لیدلی شي");return}
+ if(unsubscribe){unsubscribe();unsubscribe=null}
+ unsubscribe=cloud.collection("activityLogs").onSnapshot(s=>{
+  document.getElementById("tableHead").innerHTML="<tr><th>عمل</th><th>برخه</th><th>تفصیل</th><th>کارن</th><th>رول</th></tr>";
+  const body=document.getElementById("tableBody");body.innerHTML="";
+  s.forEach(d=>{
+   const r=d.data(),tr=document.createElement("tr");
+   [r.action,r.section,r.details,r.createdBy,r.createdByRole].forEach(v=>{
+    const td=document.createElement("td");td.textContent=v??"";tr.appendChild(td)
+   });
+   body.appendChild(tr)
+  })
+ },e=>showMessage("تاریخچه نه لوستل کېږي: "+e.message))
+}
+
+// SETTINGS
+function openSettings(){
+ const area=document.getElementById("formArea");
+ if(currentRole!=="admin"){area.textContent="یوازې Admin دې برخې ته اجازه لري";return}
+ area.innerHTML=`<p>د کارکوونکو د رولونو تنظیم</p><button onclick="loadUsers()">کاروونکي ښکاره کړه</button><p class="info">دا برخه د Firestore د موجودو کاروونکو رول بدلوي؛ نوی Auth حساب نه جوړوي.</p>`;
+ document.getElementById("tableHead").innerHTML="";
+ document.getElementById("tableBody").innerHTML=""
+}
+async function loadUsers(){
+ if(currentRole!=="admin")return;
+ try{
+  const s=await cloud.collection("users").get();
+  document.getElementById("tableHead").innerHTML="<tr><th>Email</th><th>اوسنی رول</th><th>نوی رول</th><th>عمل</th></tr>";
+  const body=document.getElementById("tableBody");body.innerHTML="";
+  s.forEach(d=>{
+   const u=d.data(),tr=document.createElement("tr"),email=document.createElement("td");
+   email.textContent=u.email||d.id;tr.appendChild(email);
+   const role=document.createElement("td");role.textContent=u.role||"";tr.appendChild(role);
+   const cell=document.createElement("td"),select=document.createElement("select");
+   ["admin","manager","sales","warehouse","accountant"].forEach(r=>{
+    const o=document.createElement("option");o.value=r;o.textContent=r;
+    if(r===u.role)o.selected=true;select.appendChild(o)
+   });
+   cell.appendChild(select);tr.appendChild(cell);
+   const action=document.createElement("td"),btn=document.createElement("button");btn.textContent="بدلون";
+   btn.onclick=async()=>{
+    if(d.id===currentUser.uid){alert("د خپل Admin رول له دې ځایه مه بدلوئ");return}
+    if(!confirm("د دې کارن رول بدل شي؟"))return;
+    try{
+     await cloud.collection("users").doc(d.id).update({role:select.value});
+     await logActivity("د رول بدلون","users",(u.email||d.id)+" => "+select.value);
+     alert("رول بدل شو");loadUsers()
+    }catch(e){alert("رول بدل نه شو: "+e.message)}
+   };
+   action.appendChild(btn);tr.appendChild(action);body.appendChild(tr)
+  })
+ }catch(e){alert("کاروونکي نه ښکاري: "+e.message)}
+}
+
+// BACKUP - OPTIMIZED
+function waitFrame(){return new Promise(resolve=>requestAnimationFrame(()=>resolve()))}
+
+async function fetchInBatches(keys,batchSize=4){
+ const result={};
+ for(let i=0;i<keys.length;i+=batchSize){
+  const group=keys.slice(i,i+batchSize);
+  const snapshots=await Promise.all(group.map(k=>recordsRef(k).get()));
+  group.forEach((k,index)=>{
+   result[k]=snapshots[index].docs.map(d=>({id:d.id,...d.data()}))
+  });
+  await waitFrame()
+ }
+ return result
+}
+
+async function buildBackupJSON(backup){
+ const dataParts=[];
+ const entries=Object.entries(backup.data);
+ for(let i=0;i<entries.length;i++){
+  const [key,rows]=entries[i];
+  const chunks=[];
+  if(Array.isArray(rows)){
+   for(let j=0;j<rows.length;j+=200){
+    chunks.push(JSON.stringify(rows.slice(j,j+200)).slice(1,-1));
+    await waitFrame()
+   }
+  }
+  dataParts.push(JSON.stringify(key)+":["+chunks.filter(Boolean).join(",")+"]")
+ }
+ const header={
+  project:backup.project,
+  createdAt:backup.createdAt,
+  exportedBy:backup.exportedBy,
+  exportedRole:backup.exportedRole
+ };
+ const headerText=JSON.stringify(header).slice(0,-1);
+ return headerText+',"data":{'+dataParts.join(",")+"}}"
+}
+
+async function backupData(){
+ if(!currentUser)return;
+ const btns=[document.getElementById("backupBtn")];
+ const oldText=btns[0]?.textContent;
+ btns.forEach(b=>{if(b){b.disabled=true;b.textContent="Backup..."}});
+ setDash("dashStatus","Backup چمتو کېږي... مهرباني وکړئ انتظار وکړئ");
+ const keys=["employees","customers","products","sales","suppliers","categories","purchases","payments","expenses","accounts","debts","stockmovements"];
+ const backup={
+  project:"EMS Enterprise System",
+  createdAt:new Date().toISOString(),
+  exportedBy:currentUser.email,
+  exportedRole:currentRole,
+  data:{}
+ };
+ try{
+  const allowed=keys.filter(canRead);
+  backup.data=await fetchInBatches(allowed,4);
+
+  if(canRead("activityLogs")){
+   const logSnap=await cloud.collection("activityLogs").get();
+   backup.data.activityLogs=logSnap.docs.map(d=>({id:d.id,...d.data()}))
+  }
+  if(currentRole==="admin"){
+   const usersSnap=await cloud.collection("users").get();
+   backup.data.users=usersSnap.docs.map(d=>({id:d.id,...d.data()}))
+  }
+
+  setDash("dashStatus","Backup فایل جوړېږي...");
+  await waitFrame();
+
+  const json=await buildBackupJSON(backup);
+  const blob=new Blob([json],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="EMS-Backup-"+new Date().toISOString().slice(0,10)+".json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+  setDash("dashStatus","Backup په بریالیتوب جوړ شو");
+  alert("Backup فایل ډاونلوډ شو")
+ }catch(e){
+  setDash("dashStatus","Backup ناکام شو");
+  alert("Backup ناکام شو: "+e.message)
+ }finally{
+  btns.forEach(b=>{if(b){b.disabled=false;b.textContent=oldText||"⬇ Backup"}});
+ }
+}
+
+// RESTORE
+function restoreTimestamp(v){
+ if(Array.isArray(v))return v.map(restoreTimestamp);
+ if(v&&typeof v==="object"){
+  if(typeof v._seconds==="number")return new firebase.firestore.Timestamp(v._seconds,v._nanoseconds||0);
+  if(typeof v.seconds==="number"&&Object.keys(v).every(k=>["seconds","nanoseconds"].includes(k)))return new firebase.firestore.Timestamp(v.seconds,v.nanoseconds||0);
+  const out={};Object.keys(v).forEach(k=>out[k]=restoreTimestamp(v[k]));return out
+ }
+ return v
+}
+async function restoreBackup(event){
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ if(currentRole!=="admin"){alert("Restore یوازې Admin کولای شي");event.target.value="";return}
+ if(!confirm("ایا ډاډه یاست؟ د Backup موجود ریکارډونه به ثبت یا نوي شي. د Backup څخه بهر ریکارډونه نه حذف کېږي.")){event.target.value="";return}
+ const btn=document.getElementById("restoreBtn");btn.disabled=true;
+ try{
+  const backup=JSON.parse(await file.text());
+  if(backup.project!=="EMS Enterprise System"||!backup.data||typeof backup.data!=="object")throw new Error("دا د EMS معتبر Backup فایل نه دی");
+  const allowed=["employees","customers","products","sales","suppliers","categories","purchases","payments","expenses","accounts","debts","stockmovements","activityLogs"];
+  let batch=cloud.batch(),count=0,batchCount=0;
+  for(const key of allowed){
+   if(!Array.isArray(backup.data[key]))continue;
+   const target=key==="activityLogs"?cloud.collection("activityLogs"):recordsRef(key);
+   for(const row of backup.data[key]){
+    if(!row||typeof row.id!=="string"||!row.id)continue;
+    const data={...row};delete data.id;
+    batch.set(target.doc(row.id),restoreTimestamp(data),{merge:true});
+    count++;batchCount++;
+    if(batchCount>=400){
+     await batch.commit();
+     batch=cloud.batch();batchCount=0;
+     setDash("dashStatus","Restore روان دی... "+count+" ریکارډونه");
+     await waitFrame()
+    }
+   }
+  }
+  if(batchCount)await batch.commit();
+  await logActivity("Restore Backup","database","Restored "+count+" records");
+  alert("Restore بشپړ شو. ثبت شوي ریکارډونه: "+count);
+  event.target.value="";
+  await loadDashboard();
+  if(currentSection)openSection(currentSection)
+ }catch(e){alert("Restore ناکام شو: "+e.message)}
+ finally{btn.disabled=false}
+}
+
+changeLanguage("ps");
+</script>
+</body>
+</html>
